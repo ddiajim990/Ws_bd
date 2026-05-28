@@ -2,12 +2,11 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm",
-    "analytics": "4c64d056-d15b-4ef2-9b91-508572d35071"
+    "packageManager": "npm"
   },
   "newProjectRoot": "projects",
   "projects": {
-    "API-PRODUCTOS": {
+    "app-lol": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -62,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "API-PRODUCTOS:build:production"
+              "buildTarget": "app-lol:build:production"
             },
             "development": {
-              "buildTarget": "API-PRODUCTOS:build:development"
+              "buildTarget": "app-lol:build:development"
             }
           },
           "defaultConfiguration": "development"
