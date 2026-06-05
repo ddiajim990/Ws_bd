@@ -1,0 +1,34 @@
+<main class="character-detail-page">
+  <div class="back-action">
+    <a href="/" class="btn-back">← Volver al Inicio</a>
+  </div>
+
+  @if (character) {
+    <article class="detail-card">
+      <div class="image-section">
+        <img [src]="character.thumbnailUrl" [alt]="character.name" class="detail-image">
+        <div class="image-border"></div>
+      </div>
+      
+      <div class="info-section">
+        <h1 class="champ-name">{{ character.name }}</h1>
+        <h2 class="champ-title">{{ character.title }}</h2>
+        
+        <div class="roles-container">
+          @for (role of character.roles; track $index) {
+            <span class="role-badge">{{ role }}</span>
+          }
+        </div>
+        
+        <div class="champ-lore">
+          <p>Un campeón de la liga listo para la batalla en la Grieta del Invocador.</p>
+        </div>
+      </div>
+    </article>
+  } @else {
+    <div class="loading-state">
+      <div class="loader"></div>
+      <p>Cargando datos Hextech...</p>
+    </div>
+  }
+</main>

@@ -1,0 +1,50 @@
+<main class="lol-home">
+  <section class="epic-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="magic-title">Conoce todo sobre tu juego favorito</h1>
+      <p class="magic-subtitle">Demuestra tus habilidades.</p>
+      <div class="hero-actions">
+        <button class="btn-gold">Comenzar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="roster-section">
+    <div class="section-header">
+      <div class="ornament"></div>
+      <h2>Listado de personajes</h2>
+      <div class="ornament"></div>
+    </div>
+    
+    <div class="champion-grid">
+      @for (character of characters; track character.id) {
+        <article class="champion-card">
+          <div class="card-border">
+            <div class="card-image-wrapper">
+              <img [src]="character.thumbnailUrl" [alt]="character.name" class="champion-image">
+              <div class="image-overlay"></div>
+            </div>
+            <div class="card-content">
+              <h3 class="champion-name">
+                <a href="character/{{character.id}}" style="color: inherit; text-decoration: none;">
+                  {{ character.name }}
+                </a>
+              </h3>
+              <p class="champion-title">{{ character.title }}</p>
+              <div class="roles-container">
+                @for (role of character.roles; track $index) {
+                  <span class="role-badge">{{ role }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <p>La base de datos Hextech no ha encontrado campeones. Sincroniza la API.</p>
+        </div>
+      }
+    </div>
+  </section>
+</main>

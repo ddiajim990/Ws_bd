@@ -1,0 +1,268 @@
+:host {
+  --gold-1: #c89b3c;
+  --gold-2: #f0e6d2;
+  --hextech-dark: #091428;
+  --hextech-black: #010a13;
+  --magic-blue: #0ac8b9;
+  --error-red: #e94b4b;
+}
+
+.lol-contact {
+  background-color: var(--hextech-black);
+  color: var(--gold-2);
+  min-height: 100vh;
+  padding-top: 70px; /* Compensa el header fijo */
+  font-family: 'Arial', sans-serif;
+}
+
+/* === Hero Section (Cabecera) === */
+.contact-hero {
+  position: relative;
+  height: 35vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at center, #1a2a40 0%, var(--hextech-black) 80%);
+  border-bottom: 2px solid var(--gold-1);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iMC40Ii8+PC9zdmc+') repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 2rem;
+}
+
+.magic-title {
+  font-family: 'Cinzel', serif;
+  font-size: 3.5rem;
+  color: var(--gold-2);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 15px rgba(200, 155, 60, 0.5);
+}
+
+.magic-subtitle {
+  color: #a09b8c;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* === Grid Principal === */
+.contact-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Formulario Hextech === */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  color: var(--gold-1);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ornament {
+  height: 2px;
+  width: 50px;
+  background: linear-gradient(to right, transparent, var(--gold-1), transparent);
+}
+
+.hextech-form {
+  background: rgba(9, 20, 40, 0.6);
+  padding: 2.5rem;
+  border: 1px solid rgba(200, 155, 60, 0.3);
+  border-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-1);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+  width: 100%;
+  background: var(--hextech-black);
+  border: 1px solid #463714;
+  color: var(--gold-2);
+  padding: 12px 15px;
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+  border-color: var(--magic-blue);
+  box-shadow: 0 0 10px rgba(10, 200, 185, 0.3);
+}
+
+/* Estilo para el select */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: '▼';
+  font-size: 0.8rem;
+  color: var(--gold-1);
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Botón de Enviar */
+.btn-submit {
+  width: 100%;
+  margin-top: 1rem;
+  background: linear-gradient(to bottom, #c89b3c, #785a28);
+  border: 2px solid var(--gold-2);
+  color: var(--hextech-black);
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(to bottom, #f0e6d2, #c89b3c);
+  box-shadow: 0 0 20px rgba(200, 155, 60, 0.5);
+  transform: translateY(-2px);
+}
+
+/* === Lado Derecho (Info y Mapa) === */
+.info-card {
+  background: var(--hextech-dark);
+  padding: 2rem;
+  border: 1px solid var(--gold-1);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Esquinas doradas de la tarjeta */
+.info-card::before, .info-card::after {
+  content: '';
+  position: absolute;
+  width: 15px; height: 15px;
+  border: 2px solid var(--gold-2);
+}
+.info-card::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.info-card::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+.info-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-2);
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(200, 155, 60, 0.3);
+  padding-bottom: 10px;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 1.2rem;
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 5px var(--gold-1));
+}
+
+.info-list strong {
+  display: block;
+  color: var(--gold-1);
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.info-list p {
+  margin: 0;
+  color: #a09b8c;
+  font-size: 0.95rem;
+}
+
+/* === Magia del Mapa === */
+.map-wrapper {
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-1), #463714);
+}
+
+.map-border {
+  background: var(--hextech-black);
+  height: 100%;
+  display: flex;
+}
+
+/* TRUCO CSS: Convierte un mapa normal en modo oscuro "Hextech" */
+.dark-map {
+  filter: grayscale(80%) invert(100%) sepia(40%) hue-rotate(170deg) brightness(90%) contrast(110%);
+  transition: filter 0.5s ease;
+}
+
+.dark-map:hover {
+  /* Al pasar el ratón se ilumina con un toque más azulado/hextech */
+  filter: grayscale(50%) invert(100%) sepia(50%) hue-rotate(180deg) brightness(100%) contrast(120%);
+}
