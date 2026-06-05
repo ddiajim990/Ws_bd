@@ -1,0 +1,39 @@
+<main class="lol-home">
+  <section class="roster-section" style="padding-top: 8rem;">
+    <div class="section-header">
+      <div class="ornament"></div>
+      <h2>Campeones Multi-Rol</h2>
+      <div class="ornament"></div>
+    </div>
+    
+    <div class="champion-grid">
+      @for (character of characters; track character.id) {
+        <article class="champion-card">
+          <div class="card-border">
+            <div class="card-image-wrapper">
+              <img [src]="character.thumbnailUrl" [alt]="character.name" class="champion-image">
+              <div class="image-overlay"></div>
+            </div>
+            <div class="card-content">
+              <h3 class="champion-name">
+                <a href="character/{{character.id}}" style="color: inherit; text-decoration: none;">
+                  {{ character.name }}
+                </a>
+              </h3>
+              <p class="champion-title">{{ character.title }}</p>
+              <div class="roles-container">
+                @for (role of character.roles; track $index) {
+                  <span class="role-badge">{{ role }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state" style="text-align: center; width: 100%; grid-column: 1 / -1;">
+          <p>No se encontraron campeones con múltiples roles en la base de datos.</p>
+        </div>
+      }
+    </div>
+  </section>
+</main>

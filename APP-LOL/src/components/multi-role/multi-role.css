@@ -1,0 +1,160 @@
+:host {
+  --gold-1: #c89b3c;
+  --gold-2: #f0e6d2;
+  --hextech-dark: #091428;
+  --hextech-black: #010a13;
+  --magic-blue: #0ac8b9;
+  --magic-purple: #b25df8; /* Color exclusivo para la sección Multi-Rol */
+}
+
+.lol-home {
+  background-color: var(--hextech-black);
+  background-image: radial-gradient(circle at top, #1a2a40 0%, var(--hextech-black) 60%);
+  color: var(--gold-2);
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
+}
+
+.roster-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 3rem;
+  color: var(--gold-2);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 0;
+  /* Brillo místico especial para el título */
+  text-shadow: 0 0 15px var(--magic-purple), 0 0 30px var(--magic-blue); 
+}
+
+.ornament {
+  height: 3px;
+  width: 120px;
+  background: linear-gradient(to right, transparent, var(--magic-purple), transparent);
+}
+
+.champion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.champion-card {
+  background: var(--hextech-dark);
+  padding: 4px;
+  /* Borde degradado púrpura a dorado */
+  background: linear-gradient(135deg, var(--magic-purple), var(--gold-1));
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.champion-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(178, 93, 248, 0.5);
+}
+
+.card-border {
+  background: var(--hextech-black);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image-wrapper {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--magic-purple);
+}
+
+.champion-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.champion-card:hover .champion-image {
+  transform: scale(1.15);
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(to top, var(--hextech-black), transparent);
+}
+
+.card-content {
+  padding: 1.5rem;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.champion-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  color: var(--gold-2);
+  margin: 0 0 5px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.champion-name a {
+  transition: all 0.3s ease;
+}
+
+.champion-name a:hover {
+  color: var(--magic-purple) !important;
+  text-shadow: 0 0 10px rgba(178, 93, 248, 0.8);
+}
+
+.champion-title {
+  font-size: 0.9rem;
+  color: var(--gold-1);
+  margin: 0 0 1rem 0;
+  font-style: italic;
+}
+
+.roles-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-badge {
+  background: rgba(178, 93, 248, 0.1);
+  border: 1px solid var(--magic-purple);
+  color: var(--gold-2);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 5px rgba(178, 93, 248, 0.3);
+}
+
+.empty-state {
+  padding: 4rem;
+  border: 1px solid var(--magic-purple);
+  background: rgba(178, 93, 248, 0.05);
+  color: var(--gold-2);
+  font-size: 1.2rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
