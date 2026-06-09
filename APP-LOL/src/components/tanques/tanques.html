@@ -1,0 +1,10 @@
+<div class="characters-container">
+  <div *ngFor="let character of characters" class="character-card">
+    <img [src]="character.thumbnailUrl" [alt]="character.name" class="character-image">
+    <h2 class="character-name">{{ character.name }}</h2>
+    <p class="character-title">{{ character.title }}</p>
+    <div class="character-roles">
+      <span *ngFor="let role of character.roles" class="role-badge">{{ role }}</span>
+    </div>
+  </div>
+</div>

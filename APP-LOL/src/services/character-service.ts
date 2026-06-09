@@ -22,4 +22,9 @@ export class CharacterService {
   public getMultiRoleCharacters(): Observable<Character[]>{
     return this._http.get<Character[]>(this._baseUrl + "/characters/multi-role");
   }
+  
+  public getTanks(): Observable<Character[]>{
+    return this._http.get<Character[]>(this._baseUrl + "/characters/tanks");
+  }
+  
 }
